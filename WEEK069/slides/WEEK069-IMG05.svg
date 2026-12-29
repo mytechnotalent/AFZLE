@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 800" width="1200" height="800">
+<rect width="1200" height="800" fill="#0a0a0f"/>
+<text x="600" y="54" font-family="'Courier New',monospace" font-size="42" font-weight="bold" text-anchor="middle" fill="#00ff41" xml:space="preserve">The Code: clock.asm</text>
+<text x="600" y="90" font-family="'Courier New',monospace" font-size="20" text-anchor="middle" fill="#888" xml:space="preserve">Solution: Data Run with a time limit.</text>
+<rect x="40" y="125" width="1120" height="619" rx="8" fill="#0f0f16" stroke="#00ff41" stroke-width="2"/>
+<text x="60" y="159" font-family="'Courier New',monospace" font-size="17.1" fill="#00d4ff" xml:space="preserve">main:</text>
+<text x="60" y="181" font-family="'Courier New',monospace" font-size="17.1" fill="#00d4ff" xml:space="preserve">.main_Push_Registers:</text>
+<text x="60" y="202" font-family="'Courier New',monospace" font-size="17.1" fill="#c0c0c0" xml:space="preserve">  sub       rsp, 8                                       </text>
+<text x="644.9" y="202" font-family="'Courier New',monospace" font-size="17.1" fill="#888" xml:space="preserve">; reserve space on the stack</text>
+<text x="60" y="224" font-family="'Courier New',monospace" font-size="17.1" fill="#c0c0c0" xml:space="preserve">  mov       edi, WIDTH                                   </text>
+<text x="644.9" y="224" font-family="'Courier New',monospace" font-size="17.1" fill="#888" xml:space="preserve">; load the width</text>
+<text x="60" y="246" font-family="'Courier New',monospace" font-size="17.1" fill="#c0c0c0" xml:space="preserve">  mov       esi, HEIGHT                                  </text>
+<text x="644.9" y="246" font-family="'Courier New',monospace" font-size="17.1" fill="#888" xml:space="preserve">; load the height</text>
+<text x="60" y="268" font-family="'Courier New',monospace" font-size="17.1" fill="#c0c0c0" xml:space="preserve">  lea       rdx, [Title]                                 </text>
+<text x="644.9" y="268" font-family="'Courier New',monospace" font-size="17.1" fill="#888" xml:space="preserve">; load address of the title</text>
+<text x="60" y="290" font-family="'Courier New',monospace" font-size="17.1" fill="#c0c0c0" xml:space="preserve">  call      InitWindow wrt ..plt                         </text>
+<text x="644.9" y="290" font-family="'Courier New',monospace" font-size="17.1" fill="#888" xml:space="preserve">; open the window</text>
+<text x="60" y="312" font-family="'Courier New',monospace" font-size="17.1" fill="#c0c0c0" xml:space="preserve">  mov       edi, 60                                      </text>
+<text x="644.9" y="312" font-family="'Courier New',monospace" font-size="17.1" fill="#888" xml:space="preserve">; 60 pictures per second</text>
+<text x="60" y="334" font-family="'Courier New',monospace" font-size="17.1" fill="#c0c0c0" xml:space="preserve">  call      SetTargetFPS wrt ..plt                       </text>
+<text x="644.9" y="334" font-family="'Courier New',monospace" font-size="17.1" fill="#888" xml:space="preserve">; wait after each picture</text>
+<text x="60" y="356" font-family="'Courier New',monospace" font-size="17.1" fill="#00d4ff" xml:space="preserve">.main_Next:</text>
+<text x="60" y="378" font-family="'Courier New',monospace" font-size="17.1" fill="#c0c0c0" xml:space="preserve">  call      WindowShouldClose wrt ..plt                  </text>
+<text x="644.9" y="378" font-family="'Courier New',monospace" font-size="17.1" fill="#888" xml:space="preserve">; should the window close?</text>
+<text x="60" y="399" font-family="'Courier New',monospace" font-size="17.1" fill="#c0c0c0" xml:space="preserve">  test      al, al                                       </text>
+<text x="644.9" y="399" font-family="'Courier New',monospace" font-size="17.1" fill="#888" xml:space="preserve">; is the answer no?</text>
+<text x="60" y="421" font-family="'Courier New',monospace" font-size="17.1" fill="#c0c0c0" xml:space="preserve">  jnz       .main_Close                                  </text>
+<text x="644.9" y="421" font-family="'Courier New',monospace" font-size="17.1" fill="#888" xml:space="preserve">; branch if it should</text>
+<text x="60" y="443" font-family="'Courier New',monospace" font-size="17.1" fill="#c0c0c0" xml:space="preserve">  call      BeginDrawing wrt ..plt                       </text>
+<text x="644.9" y="443" font-family="'Courier New',monospace" font-size="17.1" fill="#888" xml:space="preserve">; begin a new picture</text>
+<text x="60" y="465" font-family="'Courier New',monospace" font-size="17.1" fill="#c0c0c0" xml:space="preserve">  mov       edi, NIGHT                                   </text>
+<text x="644.9" y="465" font-family="'Courier New',monospace" font-size="17.1" fill="#888" xml:space="preserve">; load the color</text>
+<text x="60" y="487" font-family="'Courier New',monospace" font-size="17.1" fill="#c0c0c0" xml:space="preserve">  call      ClearBackground wrt ..plt                    </text>
+<text x="644.9" y="487" font-family="'Courier New',monospace" font-size="17.1" fill="#888" xml:space="preserve">; fill the window</text>
+<text x="60" y="509" font-family="'Courier New',monospace" font-size="17.1" fill="#c0c0c0" xml:space="preserve">  call      Play                                         </text>
+<text x="644.9" y="509" font-family="'Courier New',monospace" font-size="17.1" fill="#888" xml:space="preserve">; one step of the game</text>
+<text x="60" y="531" font-family="'Courier New',monospace" font-size="17.1" fill="#c0c0c0" xml:space="preserve">  call      Draw_Game                                    </text>
+<text x="644.9" y="531" font-family="'Courier New',monospace" font-size="17.1" fill="#888" xml:space="preserve">; one picture</text>
+<text x="60" y="553" font-family="'Courier New',monospace" font-size="17.1" fill="#c0c0c0" xml:space="preserve">  call      EndDrawing wrt ..plt                         </text>
+<text x="644.9" y="553" font-family="'Courier New',monospace" font-size="17.1" fill="#888" xml:space="preserve">; show the picture</text>
+<text x="60" y="575" font-family="'Courier New',monospace" font-size="17.1" fill="#c0c0c0" xml:space="preserve">  jmp       .main_Next                                   </text>
+<text x="644.9" y="575" font-family="'Courier New',monospace" font-size="17.1" fill="#888" xml:space="preserve">; next picture</text>
+<text x="60" y="596" font-family="'Courier New',monospace" font-size="17.1" fill="#00d4ff" xml:space="preserve">.main_Close:</text>
+<text x="60" y="618" font-family="'Courier New',monospace" font-size="17.1" fill="#c0c0c0" xml:space="preserve">  call      CloseWindow wrt ..plt                        </text>
+<text x="644.9" y="618" font-family="'Courier New',monospace" font-size="17.1" fill="#888" xml:space="preserve">; close the window</text>
+<text x="60" y="640" font-family="'Courier New',monospace" font-size="17.1" fill="#00d4ff" xml:space="preserve">.main_Pop_Registers:</text>
+<text x="60" y="662" font-family="'Courier New',monospace" font-size="17.1" fill="#c0c0c0" xml:space="preserve">  xor       eax, eax                                     </text>
+<text x="644.9" y="662" font-family="'Courier New',monospace" font-size="17.1" fill="#888" xml:space="preserve">; load 0, all is well</text>
+<text x="60" y="684" font-family="'Courier New',monospace" font-size="17.1" fill="#c0c0c0" xml:space="preserve">  add       rsp, 8                                       </text>
+<text x="644.9" y="684" font-family="'Courier New',monospace" font-size="17.1" fill="#888" xml:space="preserve">; release the stack</text>
+<text x="60" y="706" font-family="'Courier New',monospace" font-size="17.1" fill="#c0c0c0" xml:space="preserve">  ret                                                    </text>
+<text x="644.9" y="706" font-family="'Courier New',monospace" font-size="17.1" fill="#888" xml:space="preserve">; return to Linux</text>
+<text x="60" y="728" font-family="'Courier New',monospace" font-size="17.1" fill="#c0c0c0" xml:space="preserve">section .note.GNU-stack noalloc noexec nowrite progbits  </text>
+<text x="644.9" y="728" font-family="'Courier New',monospace" font-size="17.1" fill="#888" xml:space="preserve">; empty section</text>
+<rect x="40" y="762" width="1120" height="1" fill="#00ff41" opacity="0.3"/>
+<text x="40" y="786" font-family="'Courier New',monospace" font-size="16" fill="#888" xml:space="preserve">ASSEMBLER FROM ZERO // WEEK 069</text>
+<text text-anchor="end" x="1160" y="786" font-family="'Courier New',monospace" font-size="16" fill="#888" xml:space="preserve">05</text>
+</svg>

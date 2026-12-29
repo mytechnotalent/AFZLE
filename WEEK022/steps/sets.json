@@ -1,0 +1,74 @@
+{
+ "columns": [
+  "ecx",
+  "SF",
+  "al:u",
+  "dl:u"
+ ],
+ "step": 3,
+ "ask": [
+  "info registers ecx al eflags"
+ ],
+ "rows": [
+  [
+   "",
+   "?",
+   "?",
+   "?",
+   "?"
+  ],
+  [
+   "mov ecx, 3",
+   "3",
+   "?",
+   "?",
+   "?"
+  ],
+  [
+   "sub ecx, 10",
+   "-7",
+   "1",
+   "?",
+   "?"
+  ],
+  [
+   "sets al",
+   "-7",
+   "1",
+   "1",
+   "?"
+  ],
+  [
+   "add ecx, 50",
+   "43",
+   "0",
+   "1",
+   "?"
+  ],
+  [
+   "sets dl",
+   "43",
+   "0",
+   "1",
+   "0"
+  ]
+ ],
+ "talk": [
+  [
+   "x/i $rip",
+   "=> 0x555555555138 <main+8>:\tsets   al\n"
+  ],
+  [
+   "info registers ecx al eflags",
+   "ecx            0xfffffff9          -7\nal             0xe8                -24\neflags         0x10297             [ CF PF AF SF IF RF ]\n"
+  ],
+  [
+   "stepi",
+   ""
+  ],
+  [
+   "info registers ecx al eflags",
+   "ecx            0xfffffff9          -7\nal             0x1                 1\neflags         0x10297             [ CF PF AF SF IF RF ]\n"
+  ]
+ ]
+}

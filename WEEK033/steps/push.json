@@ -1,0 +1,82 @@
+{
+ "columns": [
+  "rax",
+  "rsp",
+  "[rsp]:dg"
+ ],
+ "step": 2,
+ "ask": [
+  "x/1dg $rsp",
+  "print/x $rsp"
+ ],
+ "rows": [
+  [
+   "",
+   "?",
+   "S",
+   "?"
+  ],
+  [
+   "mov rax, 7",
+   "7",
+   "S",
+   "?"
+  ],
+  [
+   "push rax",
+   "7",
+   "S−8",
+   "7"
+  ],
+  [
+   "mov rax, 8",
+   "8",
+   "S−8",
+   "7"
+  ],
+  [
+   "push rax",
+   "8",
+   "S−16",
+   "8"
+  ],
+  [
+   "pop rax",
+   "8",
+   "S−8",
+   "7"
+  ],
+  [
+   "pop rax",
+   "7",
+   "S",
+   "?"
+  ]
+ ],
+ "talk": [
+  [
+   "x/i $rip",
+   "=> 0x555555555135 <main+5>:\tpush   rax\n"
+  ],
+  [
+   "x/1dg $rsp",
+   "0x7fffffffe9c8:\t140737350116865\n"
+  ],
+  [
+   "print/x $rsp",
+   "$1 = 0x7fffffffe9c8\n"
+  ],
+  [
+   "stepi",
+   ""
+  ],
+  [
+   "x/1dg $rsp",
+   "0x7fffffffe9c0:\t7\n"
+  ],
+  [
+   "print/x $rsp",
+   "$2 = 0x7fffffffe9c0\n"
+  ]
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "columns": [
+  "rip",
+  "rax",
+  "rdi",
+  "rsi:@Text",
+  "rdx",
+  "rcx:a"
+ ],
+ "step": 5,
+ "ask": [
+  "info registers rax rcx"
+ ],
+ "rows": [
+  [
+   "",
+   "main",
+   "?",
+   "?",
+   "?",
+   "?",
+   "?"
+  ],
+  [
+   "mov eax, 1",
+   "main+5",
+   "1",
+   "?",
+   "?",
+   "?",
+   "?"
+  ],
+  [
+   "mov edi, 1",
+   "main+10",
+   "1",
+   "1",
+   "?",
+   "?",
+   "?"
+  ],
+  [
+   "lea rsi, [Text]",
+   "main+17",
+   "1",
+   "1",
+   "Text",
+   "?",
+   "?"
+  ],
+  [
+   "mov edx, 3",
+   "main+22",
+   "1",
+   "1",
+   "Text",
+   "3",
+   "?"
+  ],
+  [
+   "syscall",
+   "main+24",
+   "3",
+   "1",
+   "Text",
+   "3",
+   "main+24"
+  ]
+ ],
+ "talk": [
+  [
+   "x/i $rip",
+   "=> 0x555555555146 <main+22>:\tsyscall\n"
+  ],
+  [
+   "info registers rax rcx",
+   "rax            0x1                 1\nrcx            0x555555557df8      93824992247288\n"
+  ],
+  [
+   "stepi",
+   ""
+  ],
+  [
+   "info registers rax rcx",
+   "rax            0x3                 3\nrcx            0x555555555148      93824992235848\n"
+  ]
+ ]
+}

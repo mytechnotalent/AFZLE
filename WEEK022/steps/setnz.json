@@ -1,0 +1,74 @@
+{
+ "columns": [
+  "ecx",
+  "ZF",
+  "al:u",
+  "dl:u"
+ ],
+ "step": 3,
+ "ask": [
+  "info registers ecx al eflags"
+ ],
+ "rows": [
+  [
+   "",
+   "?",
+   "?",
+   "?",
+   "?"
+  ],
+  [
+   "mov ecx, 5",
+   "5",
+   "?",
+   "?",
+   "?"
+  ],
+  [
+   "sub ecx, 5",
+   "0",
+   "1",
+   "?",
+   "?"
+  ],
+  [
+   "setnz al",
+   "0",
+   "1",
+   "0",
+   "?"
+  ],
+  [
+   "sub ecx, 1",
+   "-1",
+   "0",
+   "0",
+   "?"
+  ],
+  [
+   "setnz dl",
+   "-1",
+   "0",
+   "0",
+   "1"
+  ]
+ ],
+ "talk": [
+  [
+   "x/i $rip",
+   "=> 0x555555555138 <main+8>:\tsetne  al\n"
+  ],
+  [
+   "info registers ecx al eflags",
+   "ecx            0x0                 0\nal             0xe8                -24\neflags         0x10246             [ PF ZF IF RF ]\n"
+  ],
+  [
+   "stepi",
+   ""
+  ],
+  [
+   "info registers ecx al eflags",
+   "ecx            0x0                 0\nal             0x0                 0\neflags         0x10246             [ PF ZF IF RF ]\n"
+  ]
+ ]
+}

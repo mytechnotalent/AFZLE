@@ -1,0 +1,45 @@
+{
+ "columns": [
+  "[Counter]:dw",
+  "ZF"
+ ],
+ "step": 1,
+ "ask": [
+  "x/1dw &Counter"
+ ],
+ "rows": [
+  [
+   "",
+   "5",
+   "?"
+  ],
+  [
+   "lock inc dword [Counter]",
+   "6",
+   "0"
+  ],
+  [
+   "lock inc dword [Counter]",
+   "7",
+   "0"
+  ]
+ ],
+ "talk": [
+  [
+   "x/i $rip",
+   "=> 0x555555555130 <main>:\tlock inc DWORD PTR [rip+0x2ed9]        # 0x555555558010\n"
+  ],
+  [
+   "x/1dw &Counter",
+   "0x555555558010:\t5\n"
+  ],
+  [
+   "stepi",
+   ""
+  ],
+  [
+   "x/1dw &Counter",
+   "0x555555558010:\t6\n"
+  ]
+ ]
+}

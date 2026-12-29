@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 800" width="1200" height="800">
+<rect width="1200" height="800" fill="#0a0a0f"/>
+<text x="600" y="54" font-family="'Courier New',monospace" font-size="42" font-weight="bold" text-anchor="middle" fill="#00ff41" xml:space="preserve">The first bytes</text>
+<text x="600" y="90" font-family="'Courier New',monospace" font-size="20" text-anchor="middle" fill="#888" xml:space="preserve">Week 65: Inside a Program File: The ELF Format and the Linker</text>
+<rect x="40" y="120" width="1120" height="121" rx="8" fill="#0f0f16" stroke="#1a1a2e" stroke-width="1"/>
+<text x="60" y="152" font-family="'Courier New',monospace" font-size="26" font-weight="bold" fill="#00ff41" xml:space="preserve">1</text>
+<text x="105" y="152" font-family="'Courier New',monospace" font-size="26" fill="#c0c0c0" xml:space="preserve">The program header reads its own file and looks at exactly these</text>
+<text x="105" y="186" font-family="'Courier New',monospace" font-size="26" fill="#c0c0c0" xml:space="preserve">places. On Linux /proc/self/exe is always the file of the</text>
+<text x="105" y="220" font-family="'Courier New',monospace" font-size="26" fill="#c0c0c0" xml:space="preserve">program that is running.</text>
+<rect x="40" y="257" width="1120" height="234" rx="8" fill="#0f0f16" stroke="#00d4ff" stroke-width="2"/>
+<text x="60" y="298" font-family="'Courier New',monospace" font-size="26.8" font-weight="bold" fill="#00ff41" xml:space="preserve">$</text>
+<text x="76.1" y="298" font-family="'Courier New',monospace" font-size="26.8" fill="#ffffff" xml:space="preserve"> xxd -l 64 order</text>
+<text x="60" y="333" font-family="'Courier New',monospace" font-size="26.8" fill="#c0c0c0" xml:space="preserve"></text>
+<text x="60" y="367" font-family="'Courier New',monospace" font-size="26.8" fill="#c0c0c0" xml:space="preserve">00000000: 7f45 4c46 0201 0100 0000 0000 0000 0000  .ELF............</text>
+<text x="60" y="401" font-family="'Courier New',monospace" font-size="26.8" fill="#c0c0c0" xml:space="preserve">00000010: 0300 3e00 0100 0000 5010 0000 0000 0000  ..&gt;.....P.......</text>
+<text x="60" y="436" font-family="'Courier New',monospace" font-size="26.8" fill="#c0c0c0" xml:space="preserve">00000020: 4000 0000 0000 0000 2837 0000 0000 0000  @.......(7......</text>
+<text x="60" y="470" font-family="'Courier New',monospace" font-size="26.8" fill="#c0c0c0" xml:space="preserve">00000030: 0000 0000 4000 3800 0e00 4000 1e00 1d00  ....@.8...@.....</text>
+<rect x="40" y="762" width="1120" height="1" fill="#00ff41" opacity="0.3"/>
+<text x="40" y="786" font-family="'Courier New',monospace" font-size="16" fill="#888" xml:space="preserve">ASSEMBLER FROM ZERO // WEEK 065</text>
+<text text-anchor="end" x="1160" y="786" font-family="'Courier New',monospace" font-size="16" fill="#888" xml:space="preserve">04</text>
+</svg>

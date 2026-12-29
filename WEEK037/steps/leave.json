@@ -1,0 +1,64 @@
+{
+ "columns": [
+  "rsp",
+  "rbp"
+ ],
+ "step": 4,
+ "ask": [
+  "print/x $rsp",
+  "print/x $rbp"
+ ],
+ "rows": [
+  [
+   "",
+   "S",
+   "?"
+  ],
+  [
+   "push rbp",
+   "S−8",
+   "?"
+  ],
+  [
+   "mov rbp, rsp",
+   "S−8",
+   "S−8"
+  ],
+  [
+   "sub rsp, 32",
+   "S−40",
+   "S−8"
+  ],
+  [
+   "leave",
+   "S",
+   "?"
+  ]
+ ],
+ "talk": [
+  [
+   "x/i $rip",
+   "=> 0x555555555138 <main+8>:\tleave\n"
+  ],
+  [
+   "print/x $rsp",
+   "$1 = 0x7fffffffe9d0\n"
+  ],
+  [
+   "print/x $rbp",
+   "$2 = 0x7fffffffe9f0\n"
+  ],
+  [
+   "stepi",
+   ""
+  ],
+  [
+   "print/x $rsp",
+   "$3 = 0x7fffffffe9f8\n"
+  ],
+  [
+   "print/x $rbp",
+   "$4 = 0x7fffffffeaa0\n"
+  ]
+ ]
+}

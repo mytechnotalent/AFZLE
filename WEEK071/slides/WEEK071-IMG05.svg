@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 800" width="1200" height="800">
+<rect width="1200" height="800" fill="#0a0a0f"/>
+<text x="600" y="54" font-family="'Courier New',monospace" font-size="42" font-weight="bold" text-anchor="middle" fill="#00ff41" xml:space="preserve">One command for everything</text>
+<text x="600" y="90" font-family="'Courier New',monospace" font-size="20" text-anchor="middle" fill="#888" xml:space="preserve">Week 71: The 3D Engine: The Plan, Many Files and the First Window</text>
+<rect x="40" y="120" width="1120" height="121" rx="8" fill="#0f0f16" stroke="#1a1a2e" stroke-width="1"/>
+<text x="60" y="152" font-family="'Courier New',monospace" font-size="26" font-weight="bold" fill="#00ff41" xml:space="preserve">1</text>
+<text x="105" y="152" font-family="'Courier New',monospace" font-size="26" fill="#c0c0c0" xml:space="preserve">To build a program with 19 parts you would have to type 20</text>
+<text x="105" y="186" font-family="'Courier New',monospace" font-size="26" fill="#c0c0c0" xml:space="preserve">commands with nasm and a very long one with gcc. After the third</text>
+<text x="105" y="220" font-family="'Courier New',monospace" font-size="26" fill="#c0c0c0" xml:space="preserve">time you make a mistake. So let the computer do it.</text>
+<rect x="40" y="257" width="1120" height="487" rx="8" fill="#0f0f16" stroke="#00ff41" stroke-width="2"/>
+<text x="60" y="295" font-family="'Courier New',monospace" font-size="22.4" fill="#c0c0c0" xml:space="preserve">set -euo pipefail</text>
+<text x="60" y="324" font-family="'Courier New',monospace" font-size="22.4" fill="#c0c0c0" xml:space="preserve"># Name of the program without .asm</text>
+<text x="60" y="352" font-family="'Courier New',monospace" font-size="22.4" fill="#c0c0c0" xml:space="preserve">NAME="$1"</text>
+<text x="60" y="381" font-family="'Courier New',monospace" font-size="22.4" fill="#c0c0c0" xml:space="preserve"># Folders of the engine and of its finished parts</text>
+<text x="60" y="410" font-family="'Courier New',monospace" font-size="22.4" fill="#c0c0c0" xml:space="preserve">ENGINE="$(cd "$(dirname "$0")" &amp;&amp; pwd)"</text>
+<text x="60" y="438" font-family="'Courier New',monospace" font-size="22.4" fill="#c0c0c0" xml:space="preserve">PARTS="$ENGINE/parts"</text>
+<text x="60" y="467" font-family="'Courier New',monospace" font-size="22.4" fill="#c0c0c0" xml:space="preserve"># Assemble all parts of the engine</text>
+<text x="60" y="496" font-family="'Courier New',monospace" font-size="22.4" fill="#c0c0c0" xml:space="preserve">mkdir -p "$PARTS"</text>
+<text x="60" y="524" font-family="'Courier New',monospace" font-size="22.4" fill="#c0c0c0" xml:space="preserve">for FILE in "$ENGINE"/*.asm</text>
+<text x="422.9" y="524" font-family="'Courier New',monospace" font-size="22.4" fill="#888" xml:space="preserve">; do</text>
+<text x="60" y="553" font-family="'Courier New',monospace" font-size="22.4" fill="#c0c0c0" xml:space="preserve">    nasm -f elf64 -I"$ENGINE/" "$FILE" -o "$PARTS/$(basename "$FILE" .asm).o"</text>
+<text x="60" y="582" font-family="'Courier New',monospace" font-size="22.4" fill="#c0c0c0" xml:space="preserve">done</text>
+<text x="60" y="610" font-family="'Courier New',monospace" font-size="22.4" fill="#c0c0c0" xml:space="preserve"># Assemble the program</text>
+<text x="60" y="639" font-family="'Courier New',monospace" font-size="22.4" fill="#c0c0c0" xml:space="preserve">nasm -f elf64 -I"$ENGINE/" "$NAME.asm" -o "$NAME.o"</text>
+<text x="60" y="668" font-family="'Courier New',monospace" font-size="22.4" fill="#c0c0c0" xml:space="preserve"># Link everything</text>
+<text x="60" y="696" font-family="'Courier New',monospace" font-size="22.4" fill="#c0c0c0" xml:space="preserve">gcc "$NAME.o" "$PARTS"/*.o -o "$NAME" -L"$ENGINE/../lib" -lraylib -lGL -lX11 -lm</text>
+<text x="60" y="725" font-family="'Courier New',monospace" font-size="22.4" fill="#c0c0c0" xml:space="preserve">echo "Built: $NAME"</text>
+<rect x="40" y="762" width="1120" height="1" fill="#00ff41" opacity="0.3"/>
+<text x="40" y="786" font-family="'Courier New',monospace" font-size="16" fill="#888" xml:space="preserve">ASSEMBLER FROM ZERO // WEEK 071</text>
+<text text-anchor="end" x="1160" y="786" font-family="'Courier New',monospace" font-size="16" fill="#888" xml:space="preserve">05</text>
+</svg>

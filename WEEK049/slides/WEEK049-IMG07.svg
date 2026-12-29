@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 800" width="1200" height="800">
+<rect width="1200" height="800" fill="#0a0a0f"/>
+<text x="600" y="54" font-family="'Courier New',monospace" font-size="42" font-weight="bold" text-anchor="middle" fill="#00ff41" xml:space="preserve">The Code: offsets.asm</text>
+<text x="600" y="90" font-family="'Courier New',monospace" font-size="20" text-anchor="middle" fill="#888" xml:space="preserve">Names for the parts of a struct.</text>
+<rect x="40" y="125" width="1120" height="519" rx="8" fill="#0f0f16" stroke="#00ff41" stroke-width="2"/>
+<text x="60" y="161" font-family="'Courier New',monospace" font-size="20.2" fill="#00d4ff" xml:space="preserve">main:</text>
+<text x="60" y="187" font-family="'Courier New',monospace" font-size="20.2" fill="#00d4ff" xml:space="preserve">.main_Push_Registers:</text>
+<text x="60" y="213" font-family="'Courier New',monospace" font-size="20.2" fill="#c0c0c0" xml:space="preserve">  push      rbx                                          </text>
+<text x="751.0" y="213" font-family="'Courier New',monospace" font-size="20.2" fill="#888" xml:space="preserve">; push rbx to the stack</text>
+<text x="60" y="239" font-family="'Courier New',monospace" font-size="20.2" fill="#c0c0c0" xml:space="preserve">  lea       rbx, [Robot]                                 </text>
+<text x="751.0" y="239" font-family="'Courier New',monospace" font-size="20.2" fill="#888" xml:space="preserve">; load address of the enemy</text>
+<text x="60" y="265" font-family="'Courier New',monospace" font-size="20.2" fill="#c0c0c0" xml:space="preserve">  mov       esi, [rbx+Enemy.x]                           </text>
+<text x="751.0" y="265" font-family="'Courier New',monospace" font-size="20.2" fill="#888" xml:space="preserve">; load the column</text>
+<text x="60" y="290" font-family="'Courier New',monospace" font-size="20.2" fill="#c0c0c0" xml:space="preserve">  mov       edx, [rbx+Enemy.y]                           </text>
+<text x="751.0" y="290" font-family="'Courier New',monospace" font-size="20.2" fill="#888" xml:space="preserve">; load the row</text>
+<text x="60" y="316" font-family="'Courier New',monospace" font-size="20.2" fill="#c0c0c0" xml:space="preserve">  mov       ecx, [rbx+Enemy.health]                      </text>
+<text x="751.0" y="316" font-family="'Courier New',monospace" font-size="20.2" fill="#888" xml:space="preserve">; load the health</text>
+<text x="60" y="342" font-family="'Courier New',monospace" font-size="20.2" fill="#c0c0c0" xml:space="preserve">  lea       rdi, [Text]                                  </text>
+<text x="751.0" y="342" font-family="'Courier New',monospace" font-size="20.2" fill="#888" xml:space="preserve">; load address of the line</text>
+<text x="60" y="368" font-family="'Courier New',monospace" font-size="20.2" fill="#c0c0c0" xml:space="preserve">  xor       eax, eax                                     </text>
+<text x="751.0" y="368" font-family="'Courier New',monospace" font-size="20.2" fill="#888" xml:space="preserve">; no numbers with a point follow</text>
+<text x="60" y="394" font-family="'Courier New',monospace" font-size="20.2" fill="#c0c0c0" xml:space="preserve">  call      printf wrt ..plt                             </text>
+<text x="751.0" y="394" font-family="'Courier New',monospace" font-size="20.2" fill="#888" xml:space="preserve">; show it</text>
+<text x="60" y="420" font-family="'Courier New',monospace" font-size="20.2" fill="#c0c0c0" xml:space="preserve">  lea       rdi, [Text_Size]                             </text>
+<text x="751.0" y="420" font-family="'Courier New',monospace" font-size="20.2" fill="#888" xml:space="preserve">; load address of the line</text>
+<text x="60" y="446" font-family="'Courier New',monospace" font-size="20.2" fill="#c0c0c0" xml:space="preserve">  mov       esi, Enemy_size                              </text>
+<text x="751.0" y="446" font-family="'Courier New',monospace" font-size="20.2" fill="#888" xml:space="preserve">; load the size of one enemy</text>
+<text x="60" y="471" font-family="'Courier New',monospace" font-size="20.2" fill="#c0c0c0" xml:space="preserve">  xor       eax, eax                                     </text>
+<text x="751.0" y="471" font-family="'Courier New',monospace" font-size="20.2" fill="#888" xml:space="preserve">; no numbers with a point follow</text>
+<text x="60" y="497" font-family="'Courier New',monospace" font-size="20.2" fill="#c0c0c0" xml:space="preserve">  call      printf wrt ..plt                             </text>
+<text x="751.0" y="497" font-family="'Courier New',monospace" font-size="20.2" fill="#888" xml:space="preserve">; show it</text>
+<text x="60" y="523" font-family="'Courier New',monospace" font-size="20.2" fill="#00d4ff" xml:space="preserve">.main_Pop_Registers:</text>
+<text x="60" y="549" font-family="'Courier New',monospace" font-size="20.2" fill="#c0c0c0" xml:space="preserve">  xor       eax, eax                                     </text>
+<text x="751.0" y="549" font-family="'Courier New',monospace" font-size="20.2" fill="#888" xml:space="preserve">; load 0, all is well</text>
+<text x="60" y="575" font-family="'Courier New',monospace" font-size="20.2" fill="#c0c0c0" xml:space="preserve">  pop       rbx                                          </text>
+<text x="751.0" y="575" font-family="'Courier New',monospace" font-size="20.2" fill="#888" xml:space="preserve">; pop rbx from the stack</text>
+<text x="60" y="601" font-family="'Courier New',monospace" font-size="20.2" fill="#c0c0c0" xml:space="preserve">  ret                                                    </text>
+<text x="751.0" y="601" font-family="'Courier New',monospace" font-size="20.2" fill="#888" xml:space="preserve">; return to Linux</text>
+<text x="60" y="627" font-family="'Courier New',monospace" font-size="20.2" fill="#c0c0c0" xml:space="preserve">section .note.GNU-stack noalloc noexec nowrite progbits  </text>
+<text x="751.0" y="627" font-family="'Courier New',monospace" font-size="20.2" fill="#888" xml:space="preserve">; empty section</text>
+<rect x="40" y="762" width="1120" height="1" fill="#00ff41" opacity="0.3"/>
+<text x="40" y="786" font-family="'Courier New',monospace" font-size="16" fill="#888" xml:space="preserve">ASSEMBLER FROM ZERO // WEEK 049</text>
+<text text-anchor="end" x="1160" y="786" font-family="'Courier New',monospace" font-size="16" fill="#888" xml:space="preserve">07</text>
+</svg>

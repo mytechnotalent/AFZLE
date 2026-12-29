@@ -1,0 +1,2 @@
+7 gives 2048
+x gives 0

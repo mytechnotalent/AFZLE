@@ -1,0 +1,25 @@
+# Files that the tools make
+*.o
+*.lst
+engine/parts/
+best.dat
+
+# Python
+__pycache__/
+
+# Windows and macOS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+
+# Programs that you have built: they have no ending
+WEEK*/**
+!WEEK*/**/
+!WEEK*/**/*.*
+!WEEK*/**/Makefile
+*.o
+*.lst
+best.dat

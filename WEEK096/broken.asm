@@ -1,0 +1,105 @@
+;
+; FILE: broken.asm
+;
+; DESCRIPTION:
+; A program with a mistake: silence lies too high.
+;
+; AUTHOR: Kevin Thomas
+; CREATION DATE: December 26, 2026
+; UPDATE DATE: December 26, 2026
+;
+
+default rel                                                     ; addresses are relative to rip
+
+%include "engine.inc"                                           ; names and structs of the engine
+
+extern Add_Wad                                                  ; loads a WAD file with all lumps
+extern Close_Screen                                             ; closes the window
+extern DrawRectangle                                            ; draws a filled box
+extern Next_Picture                                             ; begins the next picture
+extern Open_Screen                                              ; opens the window
+extern Read_Sound                                               ; reads the samples of a sound
+extern Show_Picture                                             ; shows the finished picture
+extern Sound_Wave                                               ; samples as raylib wants them
+
+global main                                                     ; let the linker see main
+
+;
+; Initialize the .data section.
+; The .data section contains data with a value at the start.
+;
+section .data                                                   ; data section
+Title:
+  db        "Scope", 0                                          ; title of the window
+File_Base:
+  db        "../wads/freedoom2.wad", 0                          ; colors, things and sounds
+  align     8                                                   ; begin at a multiple of 8
+My_Sound:
+  dq        "DSPISTOL"                                          ; name of the sound
+
+;
+; Initialize the .text section.
+; The .text section contains executable code.
+;
+section .text                                                   ; code section
+
+;
+; @brief   Draws a sound as a line.
+;
+; @details Each sample becomes one box. Silence is in the middle.
+;
+; @param   None
+; @retval  eax  0
+;
+main:
+.main_Push_Registers:
+  push      rbx                                                 ; push rbx to the stack
+  push      r12                                                 ; push r12 to the stack
+  sub       rsp, 8                                              ; reserve space on the stack
+  lea       rdi, [Title]                                        ; load address of the title
+  call      Open_Screen                                         ; open the window
+  lea       rdi, [File_Base]                                    ; load the name of the file
+  call      Add_Wad                                             ; load it
+  mov       rdi, [My_Sound]                                     ; load the name
+  call      Read_Sound                                          ; read the lump
+  test      eax, eax                                            ; did it work?
+  jz        .main_Close                                         ; branch if not
+.main_Next:
+  call      Next_Picture                                        ; begin a new picture
+  test      eax, eax                                            ; should the window close?
+  jz        .main_Close                                         ; branch if it should
+  xor       ebx, ebx                                            ; begin at the left edge
+.main_Sample:
+  imul      eax, ebx, 8                                         ; eight samples for one column
+  cmp       eax, [Sound_Wave]                                   ; is there such a sample?
+  jae       .main_Column                                        ; branch if not
+  mov       r10, [Sound_Wave+16]                                ; load address of the samples
+  movzx     r12d, byte [r10+rax]                                ; load the sample
+  neg       r12d                                                ; the window counts down
+  add       r12d, HEIGHT/2                                      ; around the middle
+  mov       r8d, GREEN                                          ; load the color
+  mov       edi, ebx                                            ; load X
+  mov       esi, r12d                                           ; load Y
+  mov       edx, 2                                              ; load the width
+  mov       ecx, 3                                              ; load the height
+  call      DrawRectangle wrt ..plt                             ; draw the sample
+.main_Column:
+  inc       ebx                                                 ; go to the right
+  cmp       ebx, WIDTH                                          ; compare with the right edge
+  jb        .main_Sample                                        ; repeat for the whole width
+  call      Show_Picture                                        ; show it
+  jmp       .main_Next                                          ; next picture
+.main_Close:
+  call      Close_Screen                                        ; close the window
+.main_Pop_Registers:
+  xor       eax, eax                                            ; load 0, all is well
+  add       rsp, 8                                              ; release the stack
+  pop       r12                                                 ; pop r12 from the stack
+  pop       rbx                                                 ; pop rbx from the stack
+  ret                                                           ; return to Linux
+
+;
+; Initialize the .note.GNU-stack section.
+; It tells the linker that the stack never holds code.
+;
+section .note.GNU-stack noalloc noexec nowrite progbits         ; empty section

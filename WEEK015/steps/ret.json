@@ -1,0 +1,40 @@
+{
+ "columns": [
+  "eax",
+  "rip"
+ ],
+ "step": 1,
+ "ask": [
+  "info registers eax rip"
+ ],
+ "rows": [
+  [
+   "",
+   "?",
+   "main"
+  ],
+  [
+   "mov eax, 7",
+   "7",
+   "main+5"
+  ]
+ ],
+ "talk": [
+  [
+   "x/i $rip",
+   "=> 0x555555555130 <main>:\tmov    eax,0x7\n"
+  ],
+  [
+   "info registers eax rip",
+   "eax            0xf7e19de8          -136208920\nrip            0x555555555130      0x555555555130 <main>\n"
+  ],
+  [
+   "stepi",
+   ""
+  ],
+  [
+   "info registers eax rip",
+   "eax            0x7                 7\nrip            0x555555555135      0x555555555135 <main+5>\n"
+  ]
+ ]
+}
